@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IWT Lab Plan practical portfolio by Prabhgun Kaur, B.E. CSE-AI&FT.">
+  <meta name="author" content="Prabhgun Kaur">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>IWT Lab Plan | Prabhgun Kaur</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d6b62'/%3E%3Ctext x='32' y='41' font-size='22' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EIWT%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #263631;
+      --muted: #687873;
+      --paper: #f5f7f6;
+      --white: #fff;
+      --green: #3d6b62;
+      --green-dark: #2e514a;
+      --green-pale: #e8f0ed;
+      --line: #dce5e1;
+      --shadow: 0 12px 30px rgba(38, 54, 49, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; }
+    a { color: var(--green); }
+    .navbar { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); }
+    .brand-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: white; background: var(--green); font-size: .76rem; font-weight: 800; }
+    .navbar .nav-link { color: var(--muted); font-weight: 600; }
+    .navbar .nav-link:hover { color: var(--green); }
+    .hero { padding: 4.5rem 0 3.5rem; background: linear-gradient(125deg, #fbfcfb, #eaf1ee); }
+    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; font-weight: 800; }
+    .hero h1 { max-width: 760px; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.04; letter-spacing: -.05em; font-weight: 800; }
+    .hero-copy { max-width: 650px; color: var(--muted); line-height: 1.75; font-size: 1.05rem; }
+    .student-box { padding: 1.3rem; background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .student-box small { display: block; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .student-box strong { display: block; margin: .2rem 0 .85rem; font-size: .95rem; }
+    .student-box strong:last-child { margin-bottom: 0; }
+    .tools-bar { position: sticky; top: 56px; z-index: 20; padding: .85rem 0; background: rgba(245,247,246,.95); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+    .search { width: min(100%, 330px); padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: white; outline: none; }
+    .search:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(61,107,98,.12); }
+    .filter-btn { padding: .55rem .9rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: white; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+    .filter-btn:hover, .filter-btn.active { color: white; background: var(--green); border-color: var(--green); }
+    .section-heading { margin: 3.2rem 0 1.4rem; }
+    .section-heading h2 { font-weight: 800; letter-spacing: -.035em; }
+    .section-heading p { color: var(--muted); }
+    .plan-card { height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+    .plan-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(38,54,49,.12); }
+    .card-head { padding: 1.2rem 1.3rem 1rem; border-bottom: 1px solid #edf1ef; }
+    .plan-no { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--green-pale); color: var(--green); font-weight: 800; }
+    .plan-range { color: var(--muted); font-size: .73rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .card-head h3 { margin: .8rem 0 .35rem; font-size: 1.12rem; font-weight: 800; }
+    .card-head p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+    .card-content { padding: 1.2rem 1.3rem 1.35rem; }
+    .task-list { padding-left: 1.15rem; color: #52635d; font-size: .86rem; line-height: 1.65; }
+    .task-list li { margin-bottom: .25rem; }
+    .code-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 1rem 0 .5rem; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .copy-btn { flex: 0 0 auto; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--green); background: white; font-size: .72rem; font-weight: 800; text-transform: none; letter-spacing: 0; }
+    .copy-btn:hover { background: var(--green-pale); }
+    pre { max-height: 310px; overflow: auto; margin: 0; padding: 1rem; border-radius: 13px; color: #e3eee9; background: #192722; font: .75rem/1.6 Consolas, Monaco, monospace; tab-size: 2; }
+    pre code { color: inherit; white-space: pre; }
+    .note { margin: .8rem 0 0; padding: .75rem .85rem; border-radius: 11px; color: var(--muted); background: #f1f5f3; font-size: .79rem; line-height: 1.55; }
+    .empty { display: none; padding: 3rem 1rem; color: var(--muted); text-align: center; }
+    .empty.show { display: block; }
+    footer { margin-top: 4rem; padding: 1.8rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    #topButton { position: fixed; right: 18px; bottom: 18px; z-index: 30; display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; color: white; background: var(--green); box-shadow: var(--shadow); }
+    #topButton.visible { display: block; }
+    .sample-button { border: 0; border-radius: 9px; padding: .55rem .9rem; color: white; background: var(--green); transition: transform .2s, background .2s; }
+    .sample-button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .sample-button:active { transform: scale(.97); }
+    .sample-title::before { content: "✦ "; color: var(--green); }
+    .sample-title::after { content: ""; display: block; width: 42px; height: 3px; margin-top: 6px; background: var(--green); }
+    .fade-sample { animation: fadeIn 1s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 767.98px) {
+      .hero { padding: 3rem 0 2.5rem; }
+      .tools-bar { top: 56px; }
+      .filter-row { overflow-x: auto; flex-wrap: nowrap; padding-bottom: .25rem; }
+      .search { width: 100%; }
+      pre { max-height: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#home">
+        <span class="brand-icon">IWT</span><span>IWT Lab Portfolio</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteMenu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#plans">Lab Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="#student">Student Details</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <p class="eyebrow mb-3">Internet and Web Technology · Practical Portfolio</p>
+          <h1>IWT Lab Plan<span style="color:var(--green)">.</span></h1>
+          <p class="hero-copy mt-3 mb-4">A collection of practical exercises covering client–server concepts, HTML, CSS, responsive design, Bootstrap and GitHub Pages. Open each card to review the task and copy its example code.</p>
+          <a class="btn rounded-pill px-4 py-2 text-white" style="background:var(--green)" href="#plans">Explore the plans ↓</a>
+        </div>
+        <div class="col-lg-4" id="student">
+          <section class="student-box" aria-label="Student information">
+            <small>Name</small><strong>Prabhgun Kaur</strong>
+            <small>Class</small><strong>1-sem 1-B</strong>
+            <small>Branch</small><strong>B.E. CSE-AI&amp;FT.</strong>
+          </section>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="tools-bar" aria-label="Plan search and filters">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div class="d-flex gap-2 filter-row">
+        <button class="filter-btn active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="html">HTML</button>
+        <button class="filter-btn" type="button" data-filter="css">CSS</button>
+        <button class="filter-btn" type="button" data-filter="responsive">Responsive</button>
+        <button class="filter-btn" type="button" data-filter="bootstrap">Bootstrap &amp; GitHub</button>
+      </div>
+      <input class="search" id="planSearch" type="search" placeholder="Search plans..." aria-label="Search plans">
+    </div>
+  </section>
+
+  <main class="container pb-4" id="plans">
+    <div class="section-heading">
+      <p class="eyebrow mb-2">Practical work · Plans 1–30</p>
+      <h2>Lab practical cards</h2>
+      <p class="mb-0">Eight cards group the full plan range. The snippets are examples you can use in your practical files.</p>
+    </div>
+
+    <div class="row g-4" id="planGrid">
+      <div class="col-md-6 col-xl-4 plan-item" data-category="html" data-search="client server architecture http requests responses browser developer tools network inspect headers status method">
+        <article class="plan-card">
+          <div class="card-head"><div class="d-flex justify-content-between align-items-center"><span class="plan-no">01</span><span class="plan-range">Plans 1–2</span></div><h3>Client–Server Architecture and HTTP</h3><p>Understand browser-to-server communication and inspect HTTP traffic.</p></div>
+          <div class="card-content">
+            <ul class="task-list"><li>Client sends an HTTP request to a server.</li><li>Server processes it and returns an HTTP response.</li><li>Inspect requests in Developer Tools → Network.</li></ul>
+            <div class="code-heading">Example HTTP message <button class="copy-btn" type="button" data-copy-target="code1">Copy code</button></div>
+            <pre><code id="code1">GET /index.html HTTP/1.1
+Host: example.com
+Accept: text/html
+
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+&lt;h1&gt;Hello from the server&lt;/h1&gt;</code></pre>
+            <p class="note">To observe real traffic: open a webpage, press F12, select Network, reload the page, and select a request to view Headers, Payload and Response. The example above is illustrative, not a command to run in a terminal.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 plan-item" data-category="html" data-search="blog webpage semantic html header main footer paragraph ordered unordered list image internal external links">
+        <article class="plan-card">
+          <div class="card-head"><div class="d-flex justify-content-between align-items-center"><span class="plan-no">02</span><span class="plan-range">Plans 3–6</span></div><h3>Basic Blog Webpage with Semantic HTML</h3><p>Create a blog with text, lists, an image and internal and external links.</p></div>
+          <div class="card-content">
+            <ul class="task-list"><li>Use header, main, section and footer.</li><li>Add paragraphs, ordered and unordered lists.</li><li>Add an image and both link types.</li></ul>
+            <div class="code-heading">Complete HTML example <button class="copy-btn" type="button" data-copy-target="code2">Copy code</button></div>
+            <pre><code id="code2">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My Blog&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Travel Blog&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="my-story"&gt;
+      &lt;h2&gt;My First Story&lt;/h2&gt;
+      &lt;p&gt;Welcome to my blog. I enjoy reading and travelling.&lt;/p&gt;
+      &lt;img src="https://placehold.co/600x300"
+           alt="Sample landscape" width="600"&gt;
+
+      &lt;h3&gt;Things I pack&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Notebook&lt;/li&gt;
+        &lt;li&gt;Camera&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h3&gt;Trip steps&lt;/h3&gt;
+      &lt;ol&gt;
+        &lt;li&gt;Choose a destination&lt;/li&gt;
+        &lt;li&gt;Plan the journey&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;a href="#my-story"&gt;Internal link&lt;/a&gt;
+      &lt;a href="https://www.wikipedia.org"
+         target="_blank" rel="noopener noreferrer"&gt;
+         External link
+      &lt;/a&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Copyright 2026 My Blog&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p class="note">The #my-story link jumps to an element on the same page. An external link opens another website.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 plan-item" data-category="html" data-search="contact form input text radio checkbox dropdown select textarea product table border cellpadding cellspacing favicon meta seo">
+        <article class="plan-card">
+          <div class="card-head"><div class="d-flex justify-content-between align-items-center"><span class="plan-no">03</span><span class="plan-range">Plans 7–10</span></div><h3>Contact Form, Product Table and SEO</h3><p>Build a form with multiple input types and a properly structured product table.</p></div>
+          <div class="card-content">
+            <ul class="task-list"><li>Use text, email, radio, checkbox, select and textarea.</li><li>Create a product table with headings and cells.</li><li>Add favicon and useful metadata in the head.</li></ul>
+            <div class="code-heading">Complete body example <button class="copy-btn" type="button" data-copy-target="code3">Copy code</button></div>
+            <pre><code id="code3">&lt;!-- Put these meta/link elements inside &lt;head&gt; --&gt;
+&lt;meta name="description"
+      content="Contact page and product list"&gt;
+&lt;meta name="viewport"
+      content="width=device-width, initial-scale=1"&gt;
+&lt;link rel="icon" href="favicon.ico"&gt;
+
+&lt;!-- Put the form and table inside &lt;body&gt; --&gt;
+&lt;form action="#" method="post"&gt;
+  &lt;label for="name"&gt;Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+
+  &lt;p&gt;Preferred contact:&lt;/p&gt;
+  &lt;label&gt;&lt;input type="radio" name="contact"
+    value="email"&gt; Email&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="contact"
+    value="phone"&gt; Phone&lt;/label&gt;
+
+  &lt;label&gt;&lt;input type="checkbox" name="updates"
+    value="yes"&gt; Receive updates&lt;/label&gt;
+
+  &lt;label for="topic"&gt;Topic:&lt;/label&gt;
+  &lt;select id="topic" name="topic"&gt;
+    &lt;option value="general"&gt;General enquiry&lt;/option&gt;
+    &lt;option value="support"&gt;Support&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="message"&gt;Message:&lt;/label&gt;
+  &lt;textarea id="message" name="message"
+    rows="4"&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;table border="1" cellpadding="8" cellspacing="0"&gt;
+  &lt;caption&gt;Product List&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Notebook&lt;/td&gt;&lt;td&gt;₹80&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Pen&lt;/td&gt;&lt;td&gt;₹20&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            <p class="note">This is a front-end form example. A real form needs a server endpoint to receive submissions. A favicon file named favicon.ico must exist beside index.html for that link to work.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 plan-item" data-category="css" data-search="internal external inline css class id element selectors specificity cascade priority">
+        <article class="plan-card">
+          <div class="card-head"><div class="d-flex justify-content-between align-items-center"><span class="plan-no">04</span><span class="plan-range">Plans 11–12</span></div><h3>CSS Types, Selectors and Specificity</h3><p>Apply external, internal and inline CSS and understand selector priority.</p></div>
+          <div class="card-content">
+            <ul class="task-list"><li>External CSS is stored in a separate .css file.</li><li>Internal CSS is written inside a style element.</li><li>Use element, class and ID selectors and compare the cascade.</li></ul>
+            <div class="code-heading">HTML file: index.html <button class="copy-btn" type="button" data-copy-target="code4">Copy code</button></div>
+            <pre><code id="code4">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;CSS Selectors Demo&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+
+  &lt;style&gt;
+    p { font-size: 18px; }
+    .highlight { color: seagreen; }
+    #main-title { color: #253631; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id="main-title"&gt;My Blog&lt;/h1&gt;
+  &lt;p class="highlight"&gt;This paragraph uses a class.&lt;/p&gt;
+  &lt;p style="color: teal;"&gt;
+    This paragraph has inline CSS.
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+/* Save this CSS separately as style.css */
+body { font-family: Arial, sans-serif; }
+p { color: #52635d; }
+.highlight { background: #e8f0ed; }
+#main-title { border-bottom: 2px solid #3d6b62; }</code></pre>
+            <p class="note">The CSS after the closing html tag is intended for the separate style.css file, not inside index.html. For normal declarations, ID specificity is higher than class, which is higher than element. Inline styles normally outrank normal stylesheet declarations.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 plan-item" data-category="css" data-search="css text formatting background color border padding margin box model em rem percent px units">
+        <article class="plan-card">
+          <div class="card-head"><div class="d-flex justify-content-between align-items-center"><span class="plan-no">05</span><span class="plan-range">Plans 13–16</span></div><h3>CSS Styling and Box Model</h3><p>Style text and backgrounds, then test borders, padding, margins and CSS units.</p></div>
+          <div class="card-content">
+            <ul class="task-list"><li>Format text and background colors.</li><li>Apply borders, padding and margins.</li><li>Compare px, %, em and rem.</li></ul>
+            <div class="code-heading">HTML + CSS example <button class="copy-btn" type="button" data-copy-target="code5">Copy code</button></div>
+            <pre><code id="code5">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;CSS Box Model&lt;/title&gt;
+  &lt;style&gt;
+    html { font-size: 16px; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7f6;
+    }
+    .box {
+      color: #263631;
+      background-color: #e8f0ed;
+      border: 2px solid #3d6b62;
+      padding: 1rem;
+      margin: 2%;
+      width: 80%;
+      font-size: 1.1em;
+      border-radius: 12px;
+    }
+    .small-text { font-size: 0.9rem; }
+    .fixed-gap { margin-top: 12px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="box"&gt;
+    &lt;h2&gt;CSS Box Model&lt;/h2&gt;
+    &lt;p class="small-text"&gt;
+      This box has content, padding, border and margin.
+    &lt;/p&gt;
+    &lt;p class="fixed-gap"&gt;Spacing example in pixels.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p class="note">Box model order: content → padding → border → margin. px is fixed, % is relative to a containing dimension, em is relative to the element's font size, and rem is relative to the root font size.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 plan-item" data-category="responsive" data-search="responsive navigation navbar flexbox justify-content align-items media queries mobile desktop min width max width viewport">
+        <article class="plan-card">
+          <div class="card-head"><div class="d-flex justify-content-between align-items-center"><span class="plan-no">06</span><span class="plan-range">Plans 17–20</span></div><h3>Responsive Navigation with Flexbox</h3><p>Build a navigation bar that changes layout on smaller screens.</p></div>
+          <div class="card-content">
+            <ul class="task-list"><li>Use display:flex, justify-content and align-items.</li><li>Use a media query for mobile screens.</li><li>Set viewport, min-width and max-width appropriately.</li></ul>
+            <div class="code-heading">Complete HTML example <button class="copy-btn" type="button" data-copy-target="code6">Copy code</button></div>
+            <pre><code id="code6">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Responsive Navigation&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #e8f0ed;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    .nav-links a { color: #2e514a; text-decoration: none; }
+    .content {
+      width: 90%;
+      max-width: 900px;
+      min-width: 280px;
+      margin: 2rem auto;
+    }
+    @media (max-width: 600px) {
+      .nav-bar, .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class="nav-bar"&gt;
+    &lt;strong&gt;My Website&lt;/strong&gt;
+    &lt;div class="nav-links"&gt;
+      &lt;a href="#home"&gt;Home&lt;/a&gt;
+      &lt;a href="#about"&gt;About&lt;/a&gt;
+      &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+  &lt;main class="content" id="home"&gt;
+    &lt;h1&gt;Responsive Page&lt;/h1&gt;
+    &lt;p&gt;Resize the browser to test the layout.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p class="note">The viewport meta tag belongs in head. The media query switches the navigation from a row to a column at widths of 600px or less.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 plan-item" data-category="css" data-search="pseudo classes hover active pseudo elements before after css animation keyframes fade transform button">
+        <article class="plan-card">
+          <div class="card-head"><div class="d-flex justify-content-between align-items-center"><span class="plan-no">07</span><span class="plan-range">Plans 21–26</span></div><h3>Pseudo-Classes, Pseudo-Elements and Animation</h3><p>Add hover and active states, decorative generated content and a CSS animation.</p></div>
+          <div class="card-content">
+            <ul class="task-list"><li>Use :hover and :active on buttons.</li><li>Use ::before and ::after for generated content.</li><li>Animate an element with @keyframes.</li></ul>
+            <div class="code-heading">Complete HTML example <button class="copy-btn" type="button" data-copy-target="code7">Copy code</button></div>
+            <pre><code id="code7">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;CSS Effects&lt;/title&gt;
+  &lt;style&gt;
+    .action-button {
+      padding: 12px 20px;
+      color: white;
+      background: #3d6b62;
+      border: 0;
+      border-radius: 9px;
+      transition: transform .2s, background .2s;
+    }
+    .action-button:hover {
+      background: #2e514a;
+      transform: translateY(-3px);
+    }
+    .action-button:active {
+      transform: scale(.97);
+    }
+    .heading::before {
+      content: "★ ";
+      color: #3d6b62;
+    }
+    .heading::after {
+      content: " — Welcome";
+      color: #687873;
+      font-size: .8em;
+    }
+    .fade-in {
+      animation: fadeIn 1.2s ease both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 class="heading"&gt;CSS Effects&lt;/h1&gt;
+  &lt;button class="action-button" type="button"&gt;
+    Hover over me
+  &lt;/button&gt;
+  &lt;p class="fade-in"&gt;This text fades into view.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p class="note">The :hover state applies while a pointer is over an element; :active applies while it is being activated. Pseudo-elements generate decorative content without extra HTML tags.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 plan-item" data-category="bootstrap" data-search="bootstrap grid system utility classes responsive columns static website deploy github pages">
+        <article class="plan-card">
+          <div class="card-head"><div class="d-flex justify-content-between align-items-center"><span class="plan-no">08</span><span class="plan-range">Plans 27–30</span></div><h3>Bootstrap Grid and GitHub Pages</h3><p>Use Bootstrap's grid and utility classes, then publish a static website.</p></div>
+          <div class="card-content">
+            <ul class="task-list"><li>Use container, row and responsive column classes.</li><li>Use utilities such as p-3, text-center and shadow-sm.</li><li>Publish index.html with GitHub Pages.</li></ul>
+            <div class="code-heading">Bootstrap HTML example <button class="copy-btn" type="button" data-copy-target="code8">Copy code</button></div>
+            <pre><code id="code8">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Bootstrap Grid&lt;/title&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="container py-4"&gt;
+    &lt;h1 class="text-center mb-4"&gt;Product Cards&lt;/h1&gt;
+    &lt;div class="row g-3"&gt;
+      &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+        &lt;div class="p-3 bg-light rounded-3 shadow-sm"&gt;
+          &lt;h2 class="h5"&gt;Product One&lt;/h2&gt;
+          &lt;p class="mb-0"&gt;First product description.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+        &lt;div class="p-3 bg-light rounded-3 shadow-sm"&gt;
+          &lt;h2 class="h5"&gt;Product Two&lt;/h2&gt;
+          &lt;p class="mb-0"&gt;Second product description.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+        &lt;div class="p-3 bg-light rounded-3 shadow-sm"&gt;
+          &lt;h2 class="h5"&gt;Product Three&lt;/h2&gt;
+          &lt;p class="mb-0"&gt;Third product description.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p class="note"><strong>Publish:</strong> Create a GitHub repository, upload the final file as index.html, open Settings → Pages, choose Deploy from a branch, select main and /(root), then Save. GitHub Pages will show the published URL when deployment completes.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="empty" id="emptyState"><h3>No matching practical found</h3><p>Try another search term or select All.</p></div>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Prabhgun Kaur · IWT Lab Plan</span>
+      <span>1-sem 1-B · B.E. CSE-AI&amp;FT.</span>
+    </div>
+  </footer>
+  <button id="topButton" type="button" aria-label="Back to top">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    "use strict";
+
+    const searchInput = document.getElementById("planSearch");
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+    const planItems = Array.from(document.querySelectorAll(".plan-item"));
+    const emptyState = document.getElementById("emptyState");
+    let selectedCategory = "all";
+
+    function updateCards() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      let visibleCards = 0;
+
+      planItems.forEach((item) => {
+        const categoryMatches =
+          selectedCategory === "all" ||
+          item.dataset.category === selectedCategory;
+        const searchableText =
+          (item.dataset.search + " " + item.textContent).toLowerCase();
+        const textMatches = searchableText.includes(searchTerm);
+        const shouldShow = categoryMatches && textMatches;
+
+        item.classList.toggle("d-none", !shouldShow);
+        if (shouldShow) visibleCards += 1;
+      });
+
+      emptyState.classList.toggle("show", visibleCards === 0);
+    }
+
+    searchInput.addEventListener("input", updateCards);
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.filter;
+        filterButtons.forEach((item) => {
+          item.classList.toggle("active", item === button);
+        });
+        updateCards();
+      });
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const codeElement = document.getElementById(button.dataset.copyTarget);
+        const codeText = codeElement.innerText;
+        const originalText = "Copy code";
+
+        try {
+          await navigator.clipboard.writeText(codeText);
+        } catch (error) {
+          const temporaryInput = document.createElement("textarea");
+          temporaryInput.value = codeText;
+          temporaryInput.setAttribute("readonly", "");
+          temporaryInput.style.position = "absolute";
+          temporaryInput.style.left = "-9999px";
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          document.execCommand("copy");
+          temporaryInput.remove();
+        }
+
+        button.textContent = "Copied!";
+        window.setTimeout(() => {
+          button.textContent = originalText;
+        }, 1400);
+      });
+    });
+
+    const topButton = document.getElementById("topButton");
+    window.addEventListener("scroll", () => {
+      topButton.classList.toggle("visible", window.scrollY > 450);
+    });
+    topButton.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
